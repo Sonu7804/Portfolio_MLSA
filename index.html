@@ -1,0 +1,1065 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sonu Kushwah | Microsoft Certified 4x</title>
+    <meta name="description"
+        content="Portfolio of Sonu Kushwah - Microsoft Certified 4x Web Developer & Java Enthusiast">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap"
+        rel="stylesheet">
+    <style>
+        /* --- CSS Variables & Reset --- */
+        :root {
+            --bg-dark: #0f172a;
+            --bg-darker: #020617;
+            --bg-card: rgba(30, 41, 59, 0.4);
+            --bg-card-hover: rgba(30, 41, 59, 0.7);
+            --primary: #6366f1;
+            /* Indigo */
+            --secondary: #ec4899;
+            /* Pink */
+            --accent: #a855f7;
+            /* Purple */
+            --ms-blue: #00A4EF;
+            /* Microsoft Blue */
+            --text-main: #f8fafc;
+            --text-muted: #94a3b8;
+            --border: rgba(255, 255, 255, 0.08);
+            --font-main: 'Outfit', sans-serif;
+            --shadow-glow: 0 0 20px rgba(99, 102, 241, 0.15);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: var(--font-main);
+            background-color: var(--bg-dark);
+            color: var(--text-main);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* --- Background Effects --- */
+        .bg-glow {
+            position: fixed;
+            width: 100vw;
+            height: 100vh;
+            top: 0;
+            left: 0;
+            z-index: -1;
+            background:
+                radial-gradient(circle at 15% 15%, rgba(99, 102, 241, 0.1) 0%, transparent 40%),
+                radial-gradient(circle at 85% 85%, rgba(236, 72, 153, 0.1) 0%, transparent 40%),
+                radial-gradient(circle at 50% 50%, rgba(168, 85, 247, 0.05) 0%, transparent 60%);
+        }
+
+        /* --- Utilities --- */
+        .container {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 0 1.5rem;
+        }
+
+        .section {
+            padding: 6rem 0;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 4rem;
+        }
+
+        .heading {
+            font-size: 2.75rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+            background: linear-gradient(135deg, #fff 0%, #cbd5e1 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            display: inline-block;
+        }
+
+        .sub-heading {
+            color: var(--primary);
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            font-weight: 600;
+            font-size: 0.9rem;
+            margin-bottom: 0.5rem;
+        }
+
+        /* --- Components --- */
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.8rem 2rem;
+            border-radius: 99px;
+            text-decoration: none;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            cursor: pointer;
+            border: 1px solid transparent;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--primary), var(--accent));
+            color: white;
+            box-shadow: 0 4px 15px rgba(99, 102, 241, 0.3);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(99, 102, 241, 0.5);
+        }
+
+        .btn-outline {
+            background: rgba(255, 255, 255, 0.03);
+            border-color: var(--border);
+            color: var(--text-main);
+        }
+
+        .btn-outline:hover {
+            background: rgba(255, 255, 255, 0.1);
+            transform: translateY(-2px);
+        }
+
+        /* --- Header / Nav --- */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            z-index: 100;
+            background: rgba(15, 23, 42, 0.85);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid var(--border);
+        }
+
+        .nav-inner {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            height: 80px;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 700;
+            letter-spacing: -0.5px;
+            color: #fff;
+        }
+
+        .logo span {
+            color: var(--primary);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2.5rem;
+        }
+
+        .nav-links a {
+            color: var(--text-muted);
+            text-decoration: none;
+            font-size: 0.95rem;
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: #fff;
+        }
+
+        /* --- Hero Section --- */
+        .hero {
+            padding-top: 140px;
+            min-height: 100vh;
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+        }
+
+        .hero-banner {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 400px;
+            background: linear-gradient(to bottom, rgba(99, 102, 241, 0.1), transparent);
+            z-index: -1;
+        }
+
+        .hero-grid {
+            display: grid;
+            grid-template-columns: 1.1fr 0.9fr;
+            gap: 4rem;
+            align-items: center;
+        }
+
+        .hero-text h1 {
+            font-size: 4.5rem;
+            font-weight: 800;
+            line-height: 1.1;
+            margin-bottom: 1.5rem;
+            background: linear-gradient(to right, #ffffff, #c7d2fe);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .hero-text p {
+            font-size: 1.2rem;
+            color: var(--text-muted);
+            margin-bottom: 2.5rem;
+            max-width: 540px;
+        }
+
+        .profile-card-wrapper {
+            position: relative;
+            z-index: 1;
+        }
+
+        /* LinkedIn Style Profile Card */
+        .profile-card {
+            background: linear-gradient(160deg, rgba(255, 255, 255, 0.05) 0%, rgba(255, 255, 255, 0.02) 100%);
+            border: 1px solid var(--border);
+            border-radius: 24px;
+            padding: 2rem;
+            backdrop-filter: blur(20px);
+            text-align: center;
+            position: relative;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+            animation: cardFloat 6s ease-in-out infinite;
+        }
+
+        .profile-banner {
+            height: 100px;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            border-radius: 16px;
+            margin-bottom: -50px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .profile-banner::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('images/setup.png') center/cover;
+            opacity: 0.4;
+            mix-blend-mode: overlay;
+        }
+
+        .profile-img {
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            border: 4px solid #0f172a;
+            object-fit: cover;
+            position: relative;
+            z-index: 2;
+            margin: 0 auto 1.5rem;
+            background: #1e293b;
+        }
+
+        .profile-stats {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            margin: 1.5rem 0;
+            padding: 1.5rem 0;
+            border-top: 1px solid var(--border);
+            border-bottom: 1px solid var(--border);
+        }
+
+        .stat-item h4 {
+            font-size: 1.5rem;
+            color: #fff;
+        }
+
+        .stat-item p {
+            font-size: 0.8rem;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        @keyframes cardFloat {
+
+            0%,
+            100% {
+                transform: translateY(0) rotate(0deg);
+            }
+
+            50% {
+                transform: translateY(-15px) rotate(1deg);
+            }
+        }
+
+        /* --- Experience Section (Timeline) --- */
+        .timeline {
+            position: relative;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .timeline::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 0;
+            height: 100%;
+            width: 2px;
+            background: linear-gradient(to bottom, var(--primary), var(--bg-card));
+        }
+
+        .timeline-item {
+            margin-left: 2rem;
+            margin-bottom: 3rem;
+            position: relative;
+        }
+
+        .timeline-dot {
+            position: absolute;
+            left: -2.6rem;
+            top: 0.5rem;
+            width: 1.2rem;
+            height: 1.2rem;
+            background: var(--bg-dark);
+            border: 2px solid var(--primary);
+            border-radius: 50%;
+            box-shadow: 0 0 10px rgba(99, 102, 241, 0.5);
+        }
+
+        .experience-card {
+            background: var(--bg-card);
+            padding: 1.5rem;
+            border-radius: 16px;
+            border: 1px solid var(--border);
+            transition: var(--transition);
+        }
+
+        .experience-card:hover {
+            background: var(--bg-card-hover);
+            border-color: var(--primary);
+        }
+
+        .exp-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 0.5rem;
+        }
+
+        .exp-role {
+            font-size: 1.25rem;
+            font-weight: 600;
+            color: #fff;
+        }
+
+        .exp-company {
+            color: var(--primary);
+            font-weight: 500;
+        }
+
+        .exp-date {
+            font-size: 0.9rem;
+            color: var(--text-muted);
+        }
+
+        /* --- Projects --- */
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 2.5rem;
+        }
+
+        .project-card {
+            background: var(--bg-card);
+            border-radius: 24px;
+            overflow: hidden;
+            border: 1px solid var(--border);
+            transition: all 0.4s ease;
+            position: relative;
+        }
+
+        .project-card:hover {
+            transform: translateY(-10px);
+            border-color: var(--primary);
+            box-shadow: 0 20px 40px -10px rgba(0, 0, 0, 0.5);
+        }
+
+        .project-img-wrapper {
+            position: relative;
+            overflow: hidden;
+            height: 240px;
+        }
+
+        .project-img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+
+        .project-card:hover .project-img {
+            transform: scale(1.1);
+        }
+
+        .project-content {
+            padding: 2rem;
+        }
+
+        .project-title {
+            font-size: 1.5rem;
+            margin-bottom: 0.5rem;
+            color: #fff;
+        }
+
+        .project-desc {
+            color: var(--text-muted);
+            margin-bottom: 1.5rem;
+            font-size: 0.95rem;
+        }
+
+        .project-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .project-tags span {
+            font-size: 0.75rem;
+            padding: 0.3rem 0.8rem;
+            border-radius: 50px;
+            background: rgba(255, 255, 255, 0.05);
+            color: var(--primary);
+            border: 1px solid var(--border);
+        }
+
+        .project-links {
+            display: flex;
+            gap: 1rem;
+        }
+
+        .btn-sm {
+            padding: 0.5rem 1.2rem;
+            border-radius: 50px;
+            font-size: 0.85rem;
+            text-decoration: none;
+            font-weight: 500;
+            background: var(--primary);
+            color: white;
+            transition: 0.3s;
+        }
+
+        .btn-sm.outline {
+            background: transparent;
+            border: 1px solid var(--border);
+        }
+
+        .btn-sm:hover {
+            opacity: 0.9;
+            transform: translateY(-2px);
+        }
+
+        /* --- Recent Activity / Posts (Grid) --- */
+        .posts-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 2rem;
+        }
+
+        .post-card {
+            background: var(--bg-darker);
+            border-radius: 20px;
+            overflow: hidden;
+            border: 1px solid var(--border);
+            transition: transform 0.3s ease;
+        }
+
+        .post-card:hover {
+            transform: translateY(-5px);
+            border-color: var(--secondary);
+        }
+
+        .post-image {
+            height: 200px;
+            width: 100%;
+            object-fit: cover;
+        }
+
+        .post-content {
+            padding: 1.5rem;
+        }
+
+        .post-meta {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            margin-bottom: 1rem;
+        }
+
+        .post-meta img {
+            width: 24px;
+            height: 24px;
+            border-radius: 50%;
+        }
+
+        .post-text {
+            color: #e2e8f0;
+            font-size: 0.95rem;
+            margin-bottom: 1rem;
+        }
+
+        .post-hashtags {
+            color: var(--primary);
+            font-size: 0.9rem;
+        }
+
+        /* --- Skills --- */
+        .skills-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem;
+            justify-content: center;
+        }
+
+        .skill-pill {
+            padding: 0.8rem 1.5rem;
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 50px;
+            color: var(--text-muted);
+            font-weight: 500;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            transition: all 0.3s;
+        }
+
+        .skill-pill:hover {
+            background: rgba(99, 102, 241, 0.1);
+            border-color: var(--primary);
+            color: #fff;
+            transform: scale(1.05);
+        }
+
+        /* --- Form --- */
+        .contact-form {
+            max-width: 600px;
+            margin: 0 auto;
+            background: var(--bg-card);
+            padding: 2.5rem;
+            border-radius: 24px;
+            border: 1px solid var(--border);
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-input {
+            width: 100%;
+            padding: 1rem;
+            background: rgba(0, 0, 0, 0.2);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            color: #fff;
+            font-family: inherit;
+        }
+
+        .form-input:focus {
+            outline: none;
+            border-color: var(--primary);
+        }
+
+        /* --- Footer --- */
+        footer {
+            padding: 3rem 0;
+            background: #020617;
+            border-top: 1px solid var(--border);
+            margin-top: 4rem;
+            text-align: center;
+            color: var(--text-muted);
+        }
+
+        @media (max-width: 900px) {
+            .hero-grid {
+                grid-template-columns: 1fr;
+                text-align: center;
+            }
+
+            .hero-text h1 {
+                font-size: 3rem;
+            }
+
+            .hero-text p {
+                margin: 0 auto 2.5rem;
+            }
+
+            .profile-card {
+                max-width: 400px;
+                margin: 0 auto;
+                animation: none;
+            }
+
+            .nav-links {
+                display: none;
+            }
+
+            .timeline::before {
+                left: 20px;
+            }
+
+            .timeline-item {
+                margin-left: 3rem;
+            }
+
+            .timeline-dot {
+                left: 14px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="bg-glow"></div>
+
+    <!-- Navigation -->
+    <nav>
+        <div class="container nav-inner">
+            <a href="#" class="logo">Sonu<span>.dev</span></a>
+            <div class="nav-links">
+                <a href="#about">About</a>
+                <a href="#certifications">Certifications</a>
+                <a href="#experience">Experience</a>
+                <a href="#projects">Projects</a>
+                <a href="#contact">Contact</a>
+            </div>
+            <a href="#contact" class="btn btn-primary" style="padding: 0.5rem 1.5rem; font-size: 0.9rem;">Hire Me</a>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero" id="about">
+        <div class="hero-banner"></div>
+        <div class="container hero-grid">
+            <div class="hero-text">
+                <div
+                    style="color: var(--accent); font-weight: 600; margin-bottom: 1rem; display: flex; align-items: center; gap: 0.5rem;">
+                    <span style="display: block; width: 30px; height: 2px; background: var(--accent);"></span>
+                    WEB DEVELOPER & JAVA ENTHUSIAST
+                </div>
+
+                <!-- Microsoft Certified Badge in Hero -->
+                <div
+                    style="display: inline-flex; align-items: center; gap: 0.5rem; background: rgba(0, 164, 239, 0.1); padding: 0.5rem 1.2rem; border-radius: 50px; border: 1px solid rgba(0, 164, 239, 0.3); margin-bottom: 2rem;">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M11.9998 2L2 7.00018L11.9998 12.0004L21.9996 7.00018L11.9998 2Z" fill="#00A4EF" />
+                        <path d="M11.9998 22L2 17.0002V8.00018L11.9998 13.0004L21.9996 8.00018V17.0002L11.9998 22Z"
+                            fill="#00A4EF" fill-opacity="0.6" />
+                    </svg>
+                    <span style="color: #fff; font-weight: 600; font-size: 1rem;">Microsoft Certified <span
+                            style="color: #00A4EF">4x</span></span>
+                </div>
+
+                <h1>Software Engineer<br>Turning <span style="color: var(--primary)">Ideas</span> into Reality.</h1>
+                <p>Hi, I am <strong>Sonu Kushwah</strong>. I specialize in building robust web applications and scalable
+                    software solutions. Passionate about reading code and writing stories.</p>
+                <div
+                    style="display: flex; gap: 1rem; align-items: center; flex-wrap: wrap; justify-content: center; @media(min-width: 900px){justify-content: flex-start;}">
+                    <a href="https://www.linkedin.com/in/sonu7804/" target="_blank" class="btn btn-primary">
+                        <svg width="20" height="20" fill="currentColor" viewBox="0 0 24 24">
+                            <path
+                                d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z" />
+                        </svg>
+                        Connect on LinkedIn
+                    </a>
+                    <a href="https://github.com/Sonu7804" target="_blank" class="btn btn-outline">
+                        GitHub Profile
+                    </a>
+                </div>
+            </div>
+
+            <!-- Profile Card (Glassmorphism) -->
+            <div class="profile-card-wrapper">
+                <div class="profile-card">
+                    <div class="profile-banner"></div>
+                    <img src="https://github.com/Sonu7804.png" alt="Sonu Kushwah" class="profile-img">
+                    <h2 style="font-size: 1.8rem; margin-bottom: 0.2rem;">Sonu Kushwah</h2>
+                    <p style="color: var(--text-muted); font-size: 0.95rem;">Web Developer • Java • Open Source</p>
+
+                    <div class="profile-stats">
+                        <div class="stat-item">
+                            <h4 style="color: var(--ms-blue)">4x</h4>
+                            <p>Microsoft<br>Certified</p>
+                        </div>
+                        <div class="stat-item">
+                            <h4>50+</h4>
+                            <p>GitHub<br>Repos</p>
+                        </div>
+                        <div class="stat-item">
+                            <h4>2025</h4>
+                            <p>CSE<br>Grad</p>
+                        </div>
+                    </div>
+
+                    <p style="font-size: 0.9rem; color: #cbd5e1; line-height: 1.5; margin-bottom: 1.5rem;">
+                        Microsoft Certified Professional. Exploring the depths of software engineering. Currently
+                        learning Java and building cool stuff with web technologies.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Certifications Section -->
+    <section class="section" id="certifications">
+        <div class="container">
+            <div class="section-header">
+                <p class="sub-heading">Validations</p>
+                <h2 class="heading">Certifications</h2>
+            </div>
+
+            <div
+                style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1.5rem; justify-items: center;">
+
+                <!-- Cert 1: DevOps Engineer Expert -->
+                <div style="background: var(--bg-card); padding: 2rem; border-radius: 20px; border: 1px solid var(--border); text-align: center; width: 100%; transition: transform 0.3s; position: relative; overflow: hidden;"
+                    onmouseover="this.style.transform='translateY(-5px)'"
+                    onmouseout="this.style.transform='translateY(0)'">
+                    <div
+                        style="position: absolute; top: -50px; right: -50px; width: 100px; height: 100px; background: rgba(0, 164, 239, 0.2); filter: blur(40px); border-radius: 50%;">
+                    </div>
+                    <img src="https://learn.microsoft.com/media/learn/certification/badges/microsoft-certified-expert-badge.svg"
+                        alt="DevOps Engineer Expert"
+                        style="width: 100px; height: 100px; margin-bottom: 1rem; filter: drop-shadow(0 0 15px rgba(0,164,239,0.4));">
+                    <h3 style="font-size: 1.1rem; margin-bottom: 0.2rem; color: #fff;">DevOps Engineer</h3>
+                    <p
+                        style="color: #00A4EF; font-weight: 700; font-size: 0.85rem; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 0.5rem;">
+                        Expert</p>
+                    <p style="color: var(--text-muted); font-size: 0.8rem;">Earned: 20 Dec 2024</p>
+                    <div
+                        style="margin-top: 1rem; display: inline-block; padding: 0.3rem 0.8rem; border: 1px solid rgba(0, 164, 239, 0.3); border-radius: 50px; font-size: 0.75rem; color: #00A4EF;">
+                        Online Verifiable</div>
+                </div>
+
+                <!-- Cert 2: Azure Developer Associate -->
+                <div style="background: var(--bg-card); padding: 2rem; border-radius: 20px; border: 1px solid var(--border); text-align: center; width: 100%; transition: transform 0.3s; position: relative; overflow: hidden;"
+                    onmouseover="this.style.transform='translateY(-5px)'"
+                    onmouseout="this.style.transform='translateY(0)'">
+                    <div
+                        style="position: absolute; top: -50px; right: -50px; width: 100px; height: 100px; background: rgba(0, 164, 239, 0.2); filter: blur(40px); border-radius: 50%;">
+                    </div>
+                    <img src="https://learn.microsoft.com/media/learn/certification/badges/microsoft-certified-associate-badge.svg"
+                        alt="Azure Developer Associate"
+                        style="width: 100px; height: 100px; margin-bottom: 1rem; filter: drop-shadow(0 0 15px rgba(0,164,239,0.4));">
+                    <h3 style="font-size: 1.1rem; margin-bottom: 0.2rem; color: #fff;">Azure Developer</h3>
+                    <p
+                        style="color: #00A4EF; font-weight: 700; font-size: 0.85rem; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 0.5rem;">
+                        Associate</p>
+                    <p style="color: var(--text-muted); font-size: 0.8rem;">Earned: 20 Dec 2024</p>
+                    <p style="color: var(--text-muted); font-size: 0.7rem; margin-top: 0.2rem;">Expires: 21 Dec 2026</p>
+                    <div
+                        style="margin-top: 1rem; display: inline-block; padding: 0.3rem 0.8rem; border: 1px solid rgba(0, 164, 239, 0.3); border-radius: 50px; font-size: 0.75rem; color: #00A4EF;">
+                        Online Verifiable</div>
+                </div>
+
+                <!-- Cert 3: Azure Fundamentals -->
+                <div style="background: var(--bg-card); padding: 2rem; border-radius: 20px; border: 1px solid var(--border); text-align: center; width: 100%; transition: transform 0.3s; position: relative; overflow: hidden;"
+                    onmouseover="this.style.transform='translateY(-5px)'"
+                    onmouseout="this.style.transform='translateY(0)'">
+                    <div
+                        style="position: absolute; top: -50px; right: -50px; width: 100px; height: 100px; background: rgba(236, 72, 153, 0.1); filter: blur(40px); border-radius: 50%;">
+                    </div>
+                    <img src="https://learn.microsoft.com/media/learn/certification/badges/microsoft-certified-fundamentals-badge.svg"
+                        alt="Azure Fundamentals"
+                        style="width: 100px; height: 100px; margin-bottom: 1rem; filter: drop-shadow(0 0 15px rgba(236, 72, 153, 0.2));">
+                    <h3 style="font-size: 1.1rem; margin-bottom: 0.2rem; color: #fff;">Azure</h3>
+                    <p
+                        style="color: #ec4899; font-weight: 700; font-size: 0.85rem; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 0.5rem;">
+                        Fundamentals</p>
+                    <p style="color: var(--text-muted); font-size: 0.8rem;">Earned: 13 Dec 2024</p>
+                    <div
+                        style="margin-top: 1rem; display: inline-block; padding: 0.3rem 0.8rem; border: 1px solid rgba(236, 72, 153, 0.3); border-radius: 50px; font-size: 0.75rem; color: #ec4899;">
+                        Online Verifiable</div>
+                </div>
+
+                <!-- Cert 4: Azure AI Fundamentals -->
+                <div style="background: var(--bg-card); padding: 2rem; border-radius: 20px; border: 1px solid var(--border); text-align: center; width: 100%; transition: transform 0.3s; position: relative; overflow: hidden;"
+                    onmouseover="this.style.transform='translateY(-5px)'"
+                    onmouseout="this.style.transform='translateY(0)'">
+                    <div
+                        style="position: absolute; top: -50px; right: -50px; width: 100px; height: 100px; background: rgba(168, 85, 247, 0.1); filter: blur(40px); border-radius: 50%;">
+                    </div>
+                    <img src="https://learn.microsoft.com/media/learn/certification/badges/microsoft-certified-fundamentals-badge.svg"
+                        alt="Azure AI Fundamentals"
+                        style="width: 100px; height: 100px; margin-bottom: 1rem; filter: drop-shadow(0 0 15px rgba(168, 85, 247, 0.2));">
+                    <h3 style="font-size: 1.1rem; margin-bottom: 0.2rem; color: #fff;">Azure AI</h3>
+                    <p
+                        style="color: #a855f7; font-weight: 700; font-size: 0.85rem; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 0.5rem;">
+                        Fundamentals</p>
+                    <p style="color: var(--text-muted); font-size: 0.8rem;">Earned: 1 June 2024</p>
+                    <div
+                        style="margin-top: 1rem; display: inline-block; padding: 0.3rem 0.8rem; border: 1px solid rgba(168, 85, 247, 0.3); border-radius: 50px; font-size: 0.75rem; color: #a855f7;">
+                        Online Verifiable</div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Experience Section -->
+    <section class="section" id="experience">
+        <div class="container">
+            <div class="section-header">
+                <p class="sub-heading">My Journey</p>
+                <h2 class="heading">Experience & Education</h2>
+            </div>
+
+            <div class="timeline">
+                <!-- Item 1 -->
+                <div class="timeline-item">
+                    <div class="timeline-dot"></div>
+                    <div class="experience-card">
+                        <div class="exp-header">
+                            <div>
+                                <h3 class="exp-role">Web Developer</h3>
+                                <div class="exp-company">Freelance / Open Source</div>
+                            </div>
+                            <div class="exp-date">2023 - Present</div>
+                        </div>
+                        <p style="color: var(--text-muted); margin-top: 1rem;">
+                            Developed responsive websites and web applications using HTML, CSS, JavaScript, and React.
+                            Contributed to various open source repositories on GitHub.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Item 2 -->
+                <div class="timeline-item">
+                    <div class="timeline-dot"></div>
+                    <div class="experience-card">
+                        <div class="exp-header">
+                            <div>
+                                <h3 class="exp-role">Java Learner</h3>
+                                <div class="exp-company">Self-Paced / Academic</div>
+                            </div>
+                            <div class="exp-date">2023 - Present</div>
+                        </div>
+                        <p style="color: var(--text-muted); margin-top: 1rem;">
+                            Deep diving into Data Structures and Algorithms with Java. Building console-based
+                            applications and understanding OOP core concepts.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Item 3 -->
+                <div class="timeline-item">
+                    <div class="timeline-dot"></div>
+                    <div class="experience-card">
+                        <div class="exp-header">
+                            <div>
+                                <h3 class="exp-role">Student</h3>
+                                <div class="exp-company">University / College</div>
+                            </div>
+                            <div class="exp-date">2021 - 2024</div>
+                        </div>
+                        <p style="color: var(--text-muted); margin-top: 1rem;">
+                            Pursuing studies in Computer Science. Active member of technical clubs and hackathon
+                            participant.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Projects Section -->
+    <section class="section" id="projects">
+        <div class="container">
+            <div class="section-header">
+                <p class="sub-heading">My Work</p>
+                <h2 class="heading">Featured Projects</h2>
+            </div>
+
+            <div class="projects-grid">
+                <!-- Project 1 -->
+                <div class="project-card">
+                    <div class="project-img-wrapper">
+                        <img src="images/project_ai.png" alt="AI Chat Assistant" class="project-img">
+                    </div>
+                    <div class="project-content">
+                        <h3 class="project-title">AI Chat Assistant</h3>
+                        <p class="project-desc">Next-gen chat interface powered by Large Language Models, featuring a
+                            glassmorphism UI and real-time streaming responses.</p>
+                        <div class="project-tags">
+                            <span>React</span><span>OpenAI API</span><span>Glassmorphism</span>
+                        </div>
+                        <div class="project-links">
+                            <a href="#" class="btn-sm">Live Demo</a>
+                            <a href="#" class="btn-sm outline">View Code</a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Project 2 -->
+                <div class="project-card">
+                    <div class="project-img-wrapper">
+                        <img src="images/project_dashboard.png" alt="E-Commerce Dashboard" class="project-img">
+                    </div>
+                    <div class="project-content">
+                        <h3 class="project-title">E-Commerce Analytics</h3>
+                        <p class="project-desc">A comprehensive dashboard for tracking sales, user engagement, and
+                            revenue with interactive data visualizations.</p>
+                        <div class="project-tags">
+                            <span>Vue.js</span><span>D3.js</span><span>Node.js</span>
+                        </div>
+                        <div class="project-links">
+                            <a href="#" class="btn-sm">Live Demo</a>
+                            <a href="#" class="btn-sm outline">View Code</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Recent Activity / Posts Section -->
+    <section class="section" id="posts" style="background: rgba(0,0,0,0.2);">
+        <div class="container">
+            <div class="section-header">
+                <p class="sub-heading">Updates</p>
+                <h2 class="heading">Recent Activity</h2>
+                <p style="color: var(--text-muted);">Highlights from my LinkedIn and Technical Journey</p>
+            </div>
+
+            <div class="posts-grid">
+                <!-- Post 1: Speaking Event -->
+                <div class="post-card">
+                    <img src="images/linkedin_speech.png" alt="Speaking at Tech Event" class="post-image">
+                    <div class="post-content">
+                        <div class="post-meta">
+                            <!-- TODO: User to upload 'linkedin_profile.jpg' to replace github image if desired -->
+                            <img src="https://github.com/Sonu7804.png" alt="Sonu"
+                                onerror="this.src='images/linkedin_profile.jpg'">
+                            <span>Sonu Kushwah posted this • 3d ago</span>
+                        </div>
+                        <p class="post-text">Had an amazing time conducting a session on "Future with Azure AI" for the
+                            student community! 🎤 It's always a pleasure to share knowledge as a Microsoft Learn Student
+                            Ambassador. 🚀</p>
+                        <div class="post-hashtags">#MicrosoftStudentAmbassador #Azure #Speaker #Community</div>
+                    </div>
+                </div>
+
+                <!-- Post 2: Hackathon -->
+                <div class="post-card">
+                    <img src="images/linkedin_hackathon.png" alt="Hackathon Team" class="post-image">
+                    <div class="post-content">
+                        <div class="post-meta">
+                            <img src="https://github.com/Sonu7804.png" alt="Sonu"
+                                onerror="this.src='images/linkedin_profile.jpg'">
+                            <span>Sonu Kushwah posted this • 1w ago</span>
+                        </div>
+                        <p class="post-text">Innovation happens when we collaborate! 💡 Great energy at the recent
+                            Hackathon. Building solutions that matter. 💻</p>
+                        <div class="post-hashtags">#Hackathon #Teamwork #Innovation #Coding</div>
+                    </div>
+                </div>
+
+                <!-- Post 3 (Text Only Variant) -->
+                <div class="post-card">
+                    <div class="post-content"
+                        style="height: 100%; display: flex; flex-direction: column; justify-content: center;">
+                        <div class="post-meta">
+                            <img src="https://github.com/Sonu7804.png" alt="Sonu">
+                            <span>Sonu Kushwah posted this • 2w ago</span>
+                        </div>
+                        <p class="post-text" style="font-size: 1.1rem; font-weight: 500;">
+                            "The best way to predict the future is to invent it." <br><br>
+                            Working on a new Open Source tool for image steganography. Check out my GitHub for early
+                            access! 🔒
+                        </p>
+                        <div class="post-hashtags" style="margin-top: 1rem;">#opensource #python #security</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Skills Section -->
+    <section class="section" id="skills">
+        <div class="container">
+            <div class="section-header">
+                <p class="sub-heading">Expertise</p>
+                <h2 class="heading">Tech Stack</h2>
+            </div>
+            <div class="skills-container">
+                <div class="skill-pill">☕ Java</div>
+                <div class="skill-pill">🌐 HTML5</div>
+                <div class="skill-pill">🎨 CSS3</div>
+                <div class="skill-pill">⚡ JavaScript</div>
+                <div class="skill-pill">⚛️ React (Learning)</div>
+                <div class="skill-pill">🐍 Python</div>
+                <div class="skill-pill">🐙 Git & GitHub</div>
+                <div class="skill-pill">🖌️ Figma</div>
+                <div class="skill-pill">🔒 Cyber Security</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section class="section" id="contact">
+        <div class="container">
+            <div class="section-header">
+                <p class="sub-heading">Get in Touch</p>
+                <h2 class="heading">Contact Me</h2>
+            </div>
+            <div class="contact-form">
+                <form onsubmit="event.preventDefault(); alert('Message sent! (Demo only)');">
+                    <div class="form-group">
+                        <label style="display: block; margin-bottom: 0.5rem; color: var(--text-muted);">Name</label>
+                        <input type="text" class="form-input" placeholder="Your name">
+                    </div>
+                    <div class="form-group">
+                        <label style="display: block; margin-bottom: 0.5rem; color: var(--text-muted);">Email</label>
+                        <input type="email" class="form-input" placeholder="Your email">
+                    </div>
+                    <div class="form-group">
+                        <label style="display: block; margin-bottom: 0.5rem; color: var(--text-muted);">Message</label>
+                        <textarea class="form-input" rows="4" placeholder="Your message..."></textarea>
+                    </div>
+                    <button type="submit" class="btn btn-primary" style="width: 100%;">Send Message</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2024 Sonu Kushwah. Designed & Built with ❤️</p>
+        </div>
+    </footer>
+
+</body>
+
+</html>
